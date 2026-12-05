@@ -1,0 +1,25 @@
+name: Release Please
+
+on:
+  workflow_call:
+    inputs:
+      config-file:
+        required: false
+        type: string
+        default: release-please-config.json
+      manifest-file:
+        required: false
+        type: string
+        default: .release-please-manifest.json
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: googleapis/release-please-action@v5
+        with:
+          config-file: ${{ inputs.config-file }}
+          manifest-file: ${{ inputs.manifest-file }}
