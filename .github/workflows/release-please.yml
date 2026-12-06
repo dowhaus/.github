@@ -11,6 +11,13 @@ on:
         required: false
         type: string
         default: .release-please-manifest.json
+    outputs:
+      release_created:
+        description: Whether release-please created a release
+        value: ${{ jobs.release-please.outputs.release_created }}
+      tag_name:
+        description: Created release tag name (e.g. v0.1.0)
+        value: ${{ jobs.release-please.outputs.tag_name }}
 
 jobs:
   release-please:
@@ -18,8 +25,12 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
-      - uses: googleapis/release-please-action@v5
+      - id: release
+        uses: googleapis/release-please-action@v5
         with:
           config-file: ${{ inputs.config-file }}
           manifest-file: ${{ inputs.manifest-file }}
