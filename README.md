@@ -10,6 +10,7 @@ Shared CI workflows, linter configurations, and Renovate presets for `dowhaus` r
 - [`.github/workflows/release-please.yml`](.github/workflows/release-please.yml): Reusable `release-please` workflow (outputs `release_created` and `tag_name`).
 - [`.github/workflows/docker.yml`](.github/workflows/docker.yml): Reusable multi-arch (`linux/amd64`, `linux/arm64`) Docker build and push workflow targeting `ghcr.io`.
 - [`.github/workflows/go-release.yml`](.github/workflows/go-release.yml): Reusable cross-platform Go binary build and release-asset upload workflow (`linux`/`darwin` `amd64`/`arm64`).
+- [`.github/workflows/sync-repo-settings.yml`](.github/workflows/sync-repo-settings.yml): Manual (`workflow_dispatch`) org sweep enabling `delete_branch_on_merge` across non-archived `dowhaus` repos (requires an `ORG_ADMIN_TOKEN` secret since GitHub has no org-wide toggle for auto-deleting merged head branches).
 
 ## Caller Workflow Example
 
