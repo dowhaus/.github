@@ -1,0 +1,21 @@
+name: Sync Repo Settings
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    if: ${{ secrets.ORG_ADMIN_TOKEN != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable delete-branch-on-merge across active dowhaus repos
+        env:
+          GH_TOKEN: ${{ secrets.ORG_ADMIN_TOKEN }}
+        run: |
+          gh repo list dowhaus --no-archived --limit 100 --json name --jq '.[].name' | while read -r repo; do
+            echo "Enabling delete-branch-on-merge on dowhaus/${repo}"
+            gh repo edit "dowhaus/${repo}" --delete-branch-on-merge
+          done
